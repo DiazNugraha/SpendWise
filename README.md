@@ -93,3 +93,25 @@ Add your Supabase credentials:
 ```bash
   npm install
 ```
+
+## Project Structure
+
+```text
+spendwise/
+├── src/
+│   ├── components/    # Layout-independent animated wrappers & UI
+│   ├── constants/     # Constant variables
+│   ├── contexts/      # Context wrappers
+│   ├── db/            # Drizzle ORM schema & op-sqlite native bindings
+│   ├── helpers/       # Common helper functions
+│   ├── hooks/         # Repository & Context wrapper hooks
+│   ├── lib/           # Library-independent initiation & variables
+│   ├── routers/       # Screen routers
+│   ├── screens/       # Screen components
+│   ├── services/      # Supabase client, PKCE auth & sync queue worker
+│   ├── types/         # Type definitions & interfaces
+│   └── Container.ts   # Main app entry point
+├── ios/               # Native iOS configuration & Pods
+├── android/           # Native Android build scripts
+└── README.md
+```
