@@ -65,6 +65,19 @@ export const AuthScreen: React.FC = () => {
         const lastName = fullName.split(' ')?.[1] ?? undefined;
         const email = userSession.user_metadata.email;
 
+        const existingUser = await userRepo.getUser(userSession.id);
+
+        if (existingUser) {
+          Toast.show({
+            type: 'success',
+            text1: 'Sign-in successful',
+            text2: `Welcome back ${firstName} ${lastName}`,
+          });
+
+          refetchUserProfile();
+          return;
+        }
+
         const newUser = await userRepo.createUser({
           id: extractedUserSession.supabaseUserId,
           email,

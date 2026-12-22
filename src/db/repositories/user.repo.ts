@@ -80,11 +80,11 @@ export class UserRepo {
     });
   }
 
-  async getUser(): Promise<IUserSchema | undefined> {
-    const userId = this.userId;
+  async getUser(id?: string): Promise<IUserSchema | undefined> {
+    const userId = this.userId ?? id;
     if (!userId) return;
 
-    const [selectedUser] = await db.select().from(users).limit(1);
+    const [selectedUser] = await db.select().from(users).limit(1).where(eq(users.id, userId));
     return selectedUser;
   }
 
