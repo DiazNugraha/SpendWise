@@ -1,13 +1,15 @@
 import {NavigationContainer} from '@react-navigation/native';
 import {RootNavigator} from '@/routers';
-import {AlertProvider, ProfileProvider} from './contexts';
+import {AlertProvider, ProfileProvider, ThemeProvider} from './contexts';
 
 export default function Container() {
   return (
     <NavigationContainer>
       <ProfileProvider>
         <AlertProvider>
-          <RootNavigator />
+          <ThemeProvider>
+            <RootNavigator />
+          </ThemeProvider>
         </AlertProvider>
       </ProfileProvider>
     </NavigationContainer>
