@@ -2,11 +2,15 @@ import {Home, Settings} from '@/screens';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {Text, TouchableOpacity, TouchableOpacityProps, View} from 'react-native';
 import {CircleUserIcon, HomeIcon, PlusIcon} from 'lucide-react-native';
+import {useTheme} from '@/hooks';
 
-const AddPlaceholderButton: React.FC<TouchableOpacityProps> = ({onPress}) => {
+const AddPlaceholderButton: React.FC<TouchableOpacityProps & {isDarkTheme: boolean}> = ({onPress, isDarkTheme}) => {
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.8} className="-top-5 flex-1 items-center justify-center">
-      <View className="w-20 h-20 rounded-full bg-[#7C3AED] border-[6px] border-white items-center justify-center">
+      <View
+        className={`w-20 h-20 rounded-full bg-[#7C3AED] border-[6px] ${
+          isDarkTheme ? 'border-sub-dark' : 'border-sub'
+        } items-center justify-center`}>
         <PlusIcon color={'white'} size={24} />
       </View>
     </TouchableOpacity>
@@ -15,6 +19,7 @@ const AddPlaceholderButton: React.FC<TouchableOpacityProps> = ({onPress}) => {
 
 export const TabNavigator: React.FC = () => {
   const Tab = createBottomTabNavigator();
+  const {isDarkTheme} = useTheme();
 
   return (
     <View style={{flex: 1}}>
@@ -26,10 +31,10 @@ export const TabNavigator: React.FC = () => {
             tabBarShowLabel: false,
             tabBarStyle: {
               height: 72,
-              backgroundColor: '#FFFFFF',
+              backgroundColor: isDarkTheme ? '#3D4B78' : '#FFFFFF',
               borderTopWidth: 0,
             },
-            tabBarActiveTintColor: '#7C3AED',
+            tabBarActiveTintColor: '#9F83D4',
             tabBarInactiveTintColor: '#9CA3AF',
           };
         }}>
@@ -57,7 +62,7 @@ export const TabNavigator: React.FC = () => {
             },
           })}
           options={{
-            tabBarButton: props => <AddPlaceholderButton onPress={props.onPress} />,
+            tabBarButton: props => <AddPlaceholderButton onPress={props.onPress} isDarkTheme={isDarkTheme} />,
           }}
         />
         <Tab.Screen

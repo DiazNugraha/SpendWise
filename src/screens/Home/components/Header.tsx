@@ -1,9 +1,9 @@
 import {BudgetCard, SegmentsControlButton} from '@/components';
 import {budgetSegments} from '@/constants/options';
-import {useBudgetRepo, useProfile} from '@/hooks';
+import {useBudgetRepo, useProfile, useTheme} from '@/hooks';
 import {RootNavigationProp} from '@/types';
 import {useNavigation} from '@react-navigation/native';
-import {ChevronRightIcon, CloudBackupIcon} from 'lucide-react-native';
+import {ChevronRightIcon, CloudBackupIcon, MoonIcon, SunIcon} from 'lucide-react-native';
 import {useCallback, useEffect, useState} from 'react';
 import {Image, Pressable, Text, View} from 'react-native';
 import {Gesture, GestureDetector} from 'react-native-gesture-handler';
@@ -19,6 +19,7 @@ const startingPosition = 0;
 const translateXMax = 150;
 
 const Header: React.FC = () => {
+  const {isDarkTheme, setTheme} = useTheme();
   const [activeSegment, setActiveSegment] = useState<BudgetType>('weekly');
 
   const budgetRepo = useBudgetRepo();
@@ -74,6 +75,14 @@ const Header: React.FC = () => {
     };
   });
 
+  // const [currentTheme, setCurrentTheme] = useState<'light' | 'dark'>('light');
+  const toggleTheme = () => {
+    const newTheme = !isDarkTheme ? 'dark' : 'light';
+    // setCurrentTheme(newTheme);
+    // colorScheme.set(newTheme);
+    setTheme(newTheme);
+  };
+
   const findActiveBudgetGoals = useCallback(async () => {
     const activeBudgetGoals = await budgetRepo.findActivesEachType();
 
@@ -92,25 +101,38 @@ const Header: React.FC = () => {
       <View className="flex flex-col gap-2">
         <View className="flex flex-row justify-between">
           <View className="flex flex-col gap-2">
-            <Text className="font-medium text-base">
+            <Text className={`font-medium text-base ${isDarkTheme && 'text-main-dark'}`}>
               Welcome back, {user?.firstName} {user?.lastName}
             </Text>
-            <Text className="text-sm text-slate-500">Let's stay on track with your budget.</Text>
+            <Text className={`text-sm ${isDarkTheme ? 'text-sub-dark' : 'text-sub'}`}>
+              Let's stay on track with your budget.
+            </Text>
           </View>
-          {user?.avatarUrl && (
-            <Pressable onPress={() => navigation.navigate('AccountSettings')}>
-              <Image
-                source={{
-                  uri: user.avatarUrl,
-                }}
-                className="rounded-full"
-                style={{
-                  height: 42,
-                  width: 42,
-                }}
-              />
+
+          <View className="flex flex-row gap-2">
+            <Pressable
+              onPress={toggleTheme}
+              className={`${
+                isDarkTheme ? 'bg-gray-900' : 'bg-white'
+              } justify-center items-center px-3 py-1 rounded-xl`}>
+              {isDarkTheme ? <MoonIcon color="white" /> : <SunIcon color="black" />}
             </Pressable>
-          )}
+
+            {user?.avatarUrl && (
+              <Pressable onPress={() => navigation.navigate('AccountSettings')}>
+                <Image
+                  source={{
+                    uri: user.avatarUrl,
+                  }}
+                  className="rounded-full"
+                  style={{
+                    height: 42,
+                    width: 42,
+                  }}
+                />
+              </Pressable>
+            )}
+          </View>
         </View>
         {user?.isGuest && (
           <Pressable

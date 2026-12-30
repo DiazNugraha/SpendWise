@@ -1,3 +1,4 @@
+import {useTheme} from '@/hooks';
 import {useEffect, useState} from 'react';
 import {Pressable, Text, View} from 'react-native';
 import Animated, {useAnimatedStyle, useSharedValue, withSpring} from 'react-native-reanimated';
@@ -12,6 +13,8 @@ type Props = {
 };
 
 export const SegmentsControlButton: React.FC<Props> = ({segments, active, onClick}) => {
+  const {isDarkTheme} = useTheme();
+
   const [containerWidth, setContainerWidth] = useState<number>(0);
 
   const activeIndex = segments.findIndex(e => e.value === active);
@@ -32,7 +35,9 @@ export const SegmentsControlButton: React.FC<Props> = ({segments, active, onClic
       onLayout={e => {
         setContainerWidth(e.nativeEvent.layout.width);
       }}
-      className="relative flex-row bg-white rounded-full items-center shadow shadow-slate-300">
+      className={`relative flex-row rounded-full items-center shadow-xl ${
+        isDarkTheme ? 'bg-sub-dark shadow-slate-400' : 'bg-sub shadow-slate-300'
+      }`}>
       <Animated.View
         style={[
           {
@@ -50,7 +55,7 @@ export const SegmentsControlButton: React.FC<Props> = ({segments, active, onClic
           onPress={() => onClick(segment.value)}
           key={segment.value}
           className="flex-1 items-center justify-center py-3">
-          <Text className={`${segment.value === active ? 'text-white' : 'text-[#6D28D9]'} font-medium`}>
+          <Text className={`${segment.value === active ? 'text-white' : 'text-main-purple'} font-medium`}>
             {segment.label}
           </Text>
         </Pressable>

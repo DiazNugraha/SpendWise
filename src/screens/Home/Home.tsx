@@ -4,7 +4,7 @@ import Header from './components/Header';
 import History from './components/History';
 import Navigator from './components/Navigator';
 import {formatDate, NumberFormatter, updateExpiredBudgets} from '@/helpers';
-import {useAlert, useProfile, useSyncQueueRepo, useUserRepo} from '@/hooks';
+import {useAlert, useProfile, useSyncQueueRepo, useTheme, useUserRepo} from '@/hooks';
 import * as Icons from 'lucide-react-native';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -13,6 +13,7 @@ import {SyncService} from '@/services';
 export const Home: React.FC = () => {
   const {alert} = useAlert();
   const {user} = useProfile();
+  const {isDarkTheme} = useTheme();
 
   const syncQueueRepo = useSyncQueueRepo();
   const userRepo = useUserRepo();
@@ -43,7 +44,7 @@ export const Home: React.FC = () => {
   }, [alert, handleUpdateExpiredBudgets]);
 
   return (
-    <ScrollView className="bg-gray-100 rounded-t-3xl flex-1 p-4">
+    <ScrollView className={`${isDarkTheme ? 'bg-main-dark' : 'bg-main'} flex-1 p-4 `}>
       <View className=" flex flex-col gap-6">
         <Header />
         <Navigator />

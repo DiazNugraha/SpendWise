@@ -1,5 +1,5 @@
 import {ExpenseCard} from '@/components';
-import {useExpenseRepo} from '@/hooks';
+import {useExpenseRepo, useTheme} from '@/hooks';
 import {RootNavigationProp} from '@/types';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {Fragment, useCallback, useState} from 'react';
@@ -8,6 +8,7 @@ import {Text, View} from 'react-native';
 const History: React.FC = () => {
   const [expenses, setExpenses] = useState<IExpense[]>([]);
   const navigation = useNavigation<RootNavigationProp>();
+  const {isDarkTheme} = useTheme();
 
   const expenseRepo = useExpenseRepo();
 
@@ -55,7 +56,9 @@ const History: React.FC = () => {
         </Fragment>
       ) : (
         <View className="flex justify-center items-center">
-          <Text className="text-lg font-medium mb-4 content-center">---- Make your expenses! ----</Text>
+          <Text className={`text-lg font-medium mb-4 content-center ${isDarkTheme && 'text-main-dark'}`}>
+            ---- Make your expenses! ----
+          </Text>
         </View>
       )}
     </View>
