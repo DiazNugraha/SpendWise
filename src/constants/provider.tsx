@@ -9,9 +9,8 @@ export const providerLogos: Record<string, NodeRequire> = {
 };
 
 export const displayProviderIcon = (providerIdentifier: string) => {
-  if (providerIdentifier === 'bank') return <LandmarkIcon size={24} />;
-
-  if (providerIdentifier === 'cash') return <BanknoteIcon size={24} />;
+  if (providerIdentifier === 'bank') return LandmarkIcon;
+  if (providerIdentifier === 'cash') return BanknoteIcon;
 
   const fileLocation = providerLogos[providerIdentifier];
 

@@ -1,9 +1,9 @@
 import {useFocusEffect} from '@react-navigation/native';
-import {PlusIcon, Trash2Icon} from 'lucide-react-native';
-import React, {useCallback, useState} from 'react';
+import {LucideIcon, PlusIcon, Trash2Icon} from 'lucide-react-native';
+import React, {isValidElement, useCallback, useState} from 'react';
 import {Modal, Pressable, Text, View} from 'react-native';
 import {WalletForm} from './Form';
-import {useAlert, useUserRepo} from '@/hooks';
+import {useAlert, useTheme, useUserRepo} from '@/hooks';
 import Toast from 'react-native-toast-message';
 import {displayProviderIcon} from '@/constants';
 
@@ -118,6 +118,19 @@ interface IWalletItemProps {
 const WalletItem: React.FC<IWalletItemProps> = ({wallet, onClick, onRemove}) => {
   const {name, identifier, description} = wallet;
 
+  const displayIcon = (id: string) => {
+    const element = displayProviderIcon(id);
+
+    if (!element) return null;
+
+    if (isValidElement(element)) {
+      return element;
+    }
+
+    const Icon = element as LucideIcon;
+    return <Icon />;
+  };
+
   return (
     <Pressable
       className="flex flex-row justify-between px-5 py-3 border-gray-300 border rounded-2xl items-center"
@@ -125,7 +138,7 @@ const WalletItem: React.FC<IWalletItemProps> = ({wallet, onClick, onRemove}) => 
         if (identifier !== 'cash') onClick();
       }}>
       <View className="flex flex-row gap-2 items-center">
-        {displayProviderIcon(wallet.identifier)}
+        {displayIcon(wallet.identifier)}
         <View className="flex flex-col gap-2">
           <Text>{name}</Text>
           {identifier !== 'cash' && description !== null && (
@@ -146,12 +159,14 @@ interface IWalletModalProps {
 }
 
 const WalletModal: React.FC<IWalletModalProps> = ({open, onClose, selectedItem, onRefetch}) => {
+  const {isDarkTheme} = useTheme();
+
   return (
     <Modal visible={open} transparent animationType="slide">
       <View style={{flex: 1, backgroundColor: 'rgba(0,0,0,0.4)'}}>
         <Pressable style={{flex: 1}} onPress={onClose} />
 
-        <View className="h-[50%] bg-white rounded-t-2xl p-4 flex-1">
+        <View className={`h-[50%] rounded-t-2xl p-4 flex-1 ${isDarkTheme ? 'bg-main-dark' : 'bg-main'}`}>
           <WalletForm selectedItem={selectedItem} onRefetch={onRefetch} />
         </View>
       </View>
